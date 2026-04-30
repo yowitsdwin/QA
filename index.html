@@ -1,0 +1,570 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+:root{
+  --kita-green:#044639;
+  --kita-cream:#F0F1E9;
+  --kita-gold:#D4AF37;
+  --kita-teal:#4FD1C5;
+  --kita-light:#e8f5f2;
+}
+.wrap{padding:1.5rem 0}
+.tab-bar{display:flex;gap:8px;margin-bottom:1.5rem;border-bottom:1.5px solid var(--color-border-tertiary);padding-bottom:0}
+.tab-btn{padding:8px 18px;font-size:13px;font-weight:500;border:none;background:transparent;cursor:pointer;color:var(--color-text-secondary);border-bottom:2px solid transparent;margin-bottom:-1.5px;transition:all .15s}
+.tab-btn.active{color:var(--kita-green);border-bottom:2px solid var(--kita-green)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+.slide-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem}
+.snav-btn{padding:5px 12px;font-size:12px;border:0.5px solid var(--color-border-tertiary);border-radius:20px;background:var(--color-background-secondary);cursor:pointer;color:var(--color-text-secondary);transition:all .15s}
+.snav-btn.active{background:var(--kita-green);color:#fff;border-color:var(--kita-green)}
+
+.slide-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-primary)}
+.slide-header{padding:1.5rem 1.75rem;background:var(--kita-green);color:#fff}
+.slide-badge{font-size:11px;font-weight:500;background:rgba(212,175,55,.25);color:var(--kita-gold);padding:3px 10px;border-radius:12px;display:inline-block;margin-bottom:.6rem}
+.slide-title{font-size:18px;font-weight:500;line-height:1.3;margin-bottom:4px}
+.slide-subtitle{font-size:13px;color:rgba(255,255,255,.7)}
+.slide-body{padding:1.25rem 1.75rem}
+.slide-section{margin-bottom:1rem}
+.slide-section-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-tertiary);margin-bottom:.5rem}
+.bullet-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:.4rem}
+.bullet-dot{width:6px;height:6px;border-radius:50%;background:var(--kita-teal);flex-shrink:0;margin-top:6px}
+.bullet-text{font-size:14px;color:var(--color-text-primary)}
+.visuals-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.75rem 1rem}
+.visuals-box p{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+.speaker-note{margin-top:1rem;background:#f0faf7;border-left:3px solid var(--kita-teal);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.7rem 1rem}
+.speaker-note p{font-size:13px;color:#0d4a3a;line-height:1.6}
+.criteria-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:.75rem}
+.crit-chip{font-size:11px;padding:3px 10px;border-radius:12px;background:rgba(4,70,57,.08);color:var(--kita-green);border:0.5px solid rgba(4,70,57,.2)}
+.scoring-visual{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:.6rem}
+.score-factor{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.5rem;text-align:center}
+.score-factor .sf-icon{font-size:16px;margin-bottom:3px}
+.score-factor .sf-label{font-size:10px;color:var(--color-text-secondary);line-height:1.3}
+.verify-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:.6rem}
+.verify-card{border-radius:var(--border-radius-md);padding:.75rem;text-align:center}
+.vc-unverified{background:#fff3e0;border:0.5px solid #ffcc80}
+.vc-verified{background:#e8f5e9;border:0.5px solid #81c784}
+.vc-label{font-size:11px;font-weight:500;margin-bottom:3px}
+.vc-unverified .vc-label{color:#e65100}
+.vc-verified .vc-label{color:#2e7d32}
+.vc-desc{font-size:11px;color:var(--color-text-secondary)}
+.flow-row{display:flex;align-items:center;gap:6px;margin-top:.6rem;flex-wrap:wrap}
+.flow-box{background:var(--kita-green);color:#fff;font-size:11px;padding:5px 10px;border-radius:var(--border-radius-md);white-space:nowrap}
+.flow-arrow{color:var(--kita-teal);font-size:14px;font-weight:500}
+.impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:.6rem}
+.impact-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.7rem;background:var(--color-background-secondary)}
+.impact-card .ic-title{font-size:12px;font-weight:500;color:var(--kita-green);margin-bottom:.3rem}
+.impact-card .ic-item{font-size:11px;color:var(--color-text-secondary);margin-bottom:2px}
+
+.qa-section{margin-bottom:1.5rem}
+.qa-cat-header{display:flex;align-items:center;gap:10px;padding:.75rem 1rem;background:var(--kita-green);color:#fff;border-radius:var(--border-radius-md);cursor:pointer;user-select:none}
+.qa-cat-num{width:24px;height:24px;border-radius:50%;background:var(--kita-gold);color:var(--kita-green);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.qa-cat-title{font-size:14px;font-weight:500;flex:1}
+.qa-cat-toggle{font-size:16px;transition:transform .2s}
+.qa-cat-toggle.open{transform:rotate(180deg)}
+.qa-questions{display:none;margin-top:6px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);overflow:hidden}
+.qa-questions.open{display:block}
+.qa-q-item{border-bottom:0.5px solid var(--color-border-tertiary)}
+.qa-q-item:last-child{border-bottom:none}
+.qa-q-header{padding:.75rem 1rem;cursor:pointer;background:var(--color-background-secondary)}
+.qa-q-text{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.qa-q-body{display:none;padding:.75rem 1rem;background:var(--color-background-primary)}
+.qa-q-body.open{display:block}
+.answer-block{margin-bottom:.75rem}
+.answer-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.35rem;padding:3px 8px;border-radius:10px;display:inline-block}
+.al-short{background:rgba(79,209,197,.15);color:#0d4a3a}
+.al-long{background:rgba(212,175,55,.15);color:#7a5c00}
+.al-proof{background:rgba(4,70,57,.08);color:var(--kita-green)}
+.answer-text{font-size:13px;color:var(--color-text-primary);line-height:1.65}
+.proof-list{margin-top:.3rem}
+.proof-item{font-size:12px;color:var(--color-text-secondary);padding-left:1rem;position:relative;margin-bottom:2px}
+.proof-item::before{content:"•";position:absolute;left:3px;color:var(--kita-teal)}
+</style>
+
+<div class="wrap">
+<h2 style="sr-only">KITA Pitch & Defense Guide — PSITE Innovation Challenge 2026</h2>
+
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:1.25rem">
+  <div style="width:40px;height:40px;border-radius:var(--border-radius-md);background:var(--kita-green);display:flex;align-items:center;justify-content:center">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="#4FD1C5"/><rect x="12" y="3" width="7" height="7" rx="1.5" fill="#D4AF37"/><rect x="3" y="12" width="7" height="7" rx="1.5" fill="#D4AF37"/><rect x="12" y="12" width="7" height="7" rx="1.5" fill="#4FD1C5"/></svg>
+  </div>
+  <div>
+    <div style="font-size:16px;font-weight:500;color:var(--color-text-primary)">KITA — Pitch & Defense Guide</div>
+    <div style="font-size:12px;color:var(--color-text-secondary)">PSITE Innovation Challenge 2026 · Cebu Eastern College · Bentong Team</div>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('slides')">Deliverable A — Pitch Deck</button>
+  <button class="tab-btn" onclick="switchTab('qa')">Deliverable B — Q&A Defense Guide</button>
+</div>
+
+<div id="tab-slides" class="tab-content active">
+  <div class="slide-nav" id="slideNav"></div>
+  <div id="slideDisplay"></div>
+</div>
+
+<div id="tab-qa" class="tab-content">
+  <div id="qaDisplay"></div>
+</div>
+</div>
+
+<script>
+const slides = [
+  {
+    num:1, label:"Problem",
+    badge:"Judging: Impact to Microfinance (30%)",
+    title:"Micro-entrepreneurs are loan-ready — but not bank-ready",
+    subtitle:"Lack of credible proof keeps MSMEs locked out of loans.",
+    bullets:[
+      "5.6M micro-enterprises are financially invisible",
+      "Sales tracked on paper — no verifiable data",
+      "Loan rejection despite profitable operations"
+    ],
+    visuals:"Recommended visuals: Emotional photo of a sari-sari store owner · Rejection stamp overlay · Broken trust icon. Suggested: split-screen image — store owner on left, bank door on right with 'REJECTED' text.",
+    criteria:["Impact to Microfinance","Pitch Clarity"],
+    note:"Open with a human story — 'Imagine you run a sari-sari store and you've been profitable for 3 years. But the bank rejects your loan. Not because you're failing — but because you have no proof you're succeeding.' Let that land before moving on.",
+    extra: null
+  },
+  {
+    num:2, label:"Market Pain",
+    badge:"Judging: Impact to Microfinance (30%)",
+    title:"The trust gap in microfinance",
+    subtitle:"MSMEs exist. Lenders want proof. The bridge is missing.",
+    bullets:[
+      "Self-reported income — easily doubted by lenders",
+      "RAFI MFI cannot verify informal business data",
+      "No digital financial trail = no loan access"
+    ],
+    visuals:"Recommended visuals: Infographic funnel — 'MSME' → 'Loan Application' → 'Rejection' with percentages. Stat highlight: 5.6M invisible micro-enterprises in the Philippines.",
+    criteria:["Impact to Microfinance","Feasibility"],
+    note:"This slide earns the judges' emotional buy-in. The key stat is 5.6 million — that's a massive underserved market. Point out that RAFI MFI specifically needs a way to pre-screen applicants with trusted data.",
+    extra: null
+  },
+  {
+    num:3, label:"Solution",
+    badge:"Judging: Feasibility (25%) · AI & Innovation (25%)",
+    title:"Introducing KITA",
+    subtitle:"AI-powered Loan Readiness Report System — mobile-first, built for MSMEs.",
+    bullets:[
+      "Smart POS + OCR receipt scanning for verified sales",
+      "AI Insights Engine (Groq/Llama 3.3 70B) in Taglish",
+      "Loan Readiness Report — 1-tap PDF, RAFI MFI-mapped"
+    ],
+    visuals:"Recommended visuals: App dashboard mockup showing score meter (0–100, 'Mahirap to Mahusay') + loan report preview card. Three-pillar layout: Digital Operations | Financial Intelligence | Credit Identity.",
+    criteria:["AI & Innovation","Feasibility","Pitch Clarity"],
+    note:"Keep this energetic. 'KITA means both INCOME and SEE in Filipino. We help small businesses SEE their income — and prove it to lenders.' Show the three pillars quickly and pivot to the demo.",
+    extra: null
+  },
+  {
+    num:4, label:"AI + Innovation",
+    badge:"Judging: AI & Innovation (25%)",
+    title:"Credibility scoring powered by AI",
+    subtitle:"A 0–100 scoring engine mapped to RAFI MFI loan criteria.",
+    bullets:[
+      "Groq API + Llama 3.3 70B — fast, localized Taglish insights",
+      "Llama 4 Scout for OCR vision — auto-extracts receipt data",
+      "Explainable scoring: 'Mahirap → Mahusay' tier system"
+    ],
+    visuals:"Dashboard infographic showing 5 scoring factors with icons.",
+    criteria:["AI & Innovation","Feasibility"],
+    note:"Judges will probe this hard. Be specific: 'We use Groq's Llama 3.3 70B for our AI Insights Engine and Llama 4 Scout for OCR receipt extraction. It's not a static formula — the AI reads patterns across sales frequency, consistency, and business stability to generate a human-readable Taglish recommendation.'",
+    extra:"factors"
+  },
+  {
+    num:5, label:"Verified Sales",
+    badge:"Judging: AI & Innovation (25%) · Feasibility (25%)",
+    title:"Verified sales = trusted data",
+    subtitle:"Not all recorded sales are equal — KITA knows the difference.",
+    bullets:[
+      "Manual entry = Unverified (lower score weight)",
+      "OCR receipt scan = Semi-verified (photo + extracted data)",
+      "KYC-linked transactions = Highest trust tier"
+    ],
+    visuals:"GCash verification badge icon + secure transaction flow diagram. Clear 'Unverified vs Verified' visual comparison with color coding.",
+    criteria:["AI & Innovation","Impact to Microfinance","Feasibility"],
+    note:"This is your fraud-prevention answer. Pre-empt judges: 'You might ask — what stops someone from faking sales? We have a tiered trust system. Unverified manual entries are weighted lower. OCR receipts add a verification layer. And our KYC module ensures the person is real and the business is real.'",
+    extra:"verify"
+  },
+  {
+    num:6, label:"Impact",
+    badge:"Judging: Impact to Microfinance (30%) · Feasibility (25%)",
+    title:"Built for MSMEs and lenders",
+    subtitle:"A win for entrepreneurs. A win for RAFI MFI. A win for financial inclusion.",
+    bullets:[
+      "Automates daily ops — saves 1–2 hours per day",
+      "Pre-screened, KYC-verified applicants for RAFI MFI",
+      "5.6M micro-enterprises reachable for financial inclusion"
+    ],
+    visuals:"Split-screen two-column layout: Left = MSME benefits (green). Right = RAFI MFI benefits (gold). Middle column = Economy-level impact.",
+    criteria:["Impact to Microfinance","Feasibility"],
+    note:"Drive home the dual benefit. 'KITA doesn't just help micro-entrepreneurs get loans — it helps RAFI MFI reduce fraud risk and expand their borrower pool with pre-screened, data-backed applicants. Everyone wins.'",
+    extra:"impact"
+  },
+  {
+    num:7, label:"Demo / Close",
+    badge:"Judging: Pitch & Demo Clarity (20%)",
+    title:"From small sales to bank trust",
+    subtitle:"One app. Verified income. A clear path to a loan.",
+    bullets:[
+      "Record sales via Smart POS or scan receipts via OCR",
+      "AI scores business — generates RAFI-ready Loan Report",
+      "Entrepreneur walks into RAFI MFI with trusted PDF proof"
+    ],
+    visuals:"End-to-end flow diagram: [MSME records sale] → [KITA processes & scores] → [Loan Readiness Report generated] → [RAFI MFI approves]. Demo call-to-action button.",
+    criteria:["Pitch Clarity","Impact to Microfinance"],
+    note:"Closing line: 'KITA doesn't give loans — it gives proof. And proof changes everything.' Then pivot immediately to the live demo.",
+    extra:"flow"
+  }
+];
+
+const qaData = [
+  {
+    cat:"1. Problem & market validation",
+    questions:[
+      {
+        q:"How do you know this is a real problem?",
+        short:"We validated this with published data: 5.6 million micro-enterprises in the Philippines operate informally. RAFI MFI, the sponsor of this challenge, explicitly needs a way to verify applicant data. The problem is real — the sponsor is in this room.",
+        long:"The problem is documented at scale. According to Philippine government data, there are over 5.6 million micro-enterprises, most of which lack formal financial records. Microfinance institutions like RAFI MFI face high rejection rates not because applicants are dishonest, but because they cannot verify income. We also aligned our solution directly to RAFI MFI's existing loan products — Mauswagon, Kabuhayan, SAGIP — which confirms that the need for pre-screened, data-backed applicants is real and immediate.",
+        proof:["5.6M micro-enterprises cited in Philippine MSME data","RAFI MFI is the challenge sponsor — their pain point is the prompt","Scoring engine is directly mapped to RAFI MFI's Mauswagon and Kabuhayan criteria"]
+      },
+      {
+        q:"Who exactly are your target users?",
+        short:"Primary users are sari-sari store owners, food vendors, and small MSMEs who want to qualify for microfinance loans. Secondary users are loan officers and RAFI MFI staff who review and approve applications.",
+        long:"We have two user types. On the demand side: micro-entrepreneurs — sari-sari stores, food stalls, small vendors — who want to grow their businesses but lack the financial documentation to access credit. On the supply side: loan officers and RAFI MFI staff who need reliable, pre-screened applicant data to make faster, safer lending decisions. KITA serves both. The entrepreneur uses it daily to run their business; the lender receives a clean, exportable Loan Readiness Report that maps directly to RAFI's scoring criteria.",
+        proof:["Primary user: MSME owner seeking credit","Secondary user: RAFI MFI loan officer reviewing applications","App has a separate Admin Dashboard for lender-side review"]
+      },
+      {
+        q:"How big is the market?",
+        short:"The addressable market is 5.6 million micro-enterprises in the Philippines. Even capturing 1% of that is 56,000 users — a significant base for a student MVP.",
+        long:"The total addressable market is the Philippine MSME sector — over 5.6 million micro-enterprises. Our serviceable market focuses on mobile-ready, digitally-accessible MSMEs, which is growing rapidly due to the GCash penetration rate in the Philippines. More importantly, RAFI MFI alone serves thousands of borrowers across Visayas and Mindanao. If KITA is adopted even as a pre-screening tool for RAFI MFI applicants, we immediately have a concrete, measurable deployment pathway.",
+        proof:["5.6M micro-enterprises in PH (government MSME data)","GCash has 94M+ registered users as of recent data","RAFI MFI serves active borrower base across Visayas/Mindanao"]
+      }
+    ]
+  },
+  {
+    cat:"2. Solution & differentiation",
+    questions:[
+      {
+        q:"Why is KITA different from existing tools?",
+        short:"Existing tools like GCash, Maya, or generic bookkeeping apps record transactions but don't generate a lender-ready financial proof document. KITA combines daily operations tracking with AI scoring and KYC verification to produce a structured Loan Readiness Report — which no existing tool does for this market.",
+        long:"Generic POS apps track sales. Bookkeeping apps log expenses. E-wallets process payments. But none of these tools produce a structured, lender-facing Loan Readiness Report with a credibility score, KYC verification layer, and a direct mapping to RAFI MFI's loan products. KITA is not just a tracker — it's a trust bridge. It takes raw daily transaction data, applies AI scoring, validates identity through KYC, and outputs a PDF that a loan officer can use immediately. The differentiation is in the output, not just the input.",
+        proof:["No existing PH fintech produces a RAFI-mapped Loan Readiness Report","KYC + scoring + report in one app is unique for this user segment","Groq Llama AI generates Taglish coaching — localized and accessible"]
+      },
+      {
+        q:"Why can't MSMEs just use Excel or a bookkeeping app?",
+        short:"Excel requires financial literacy and discipline that many micro-entrepreneurs don't have time for. More importantly, Excel files are self-reported — lenders cannot verify them. KITA uses OCR and KYC to generate verified data that Excel never can.",
+        long:"Excel and bookkeeping apps require consistent manual input, financial literacy, and discipline — barriers that are high for a sari-sari store owner managing operations alone. But the deeper issue is credibility: even a perfectly maintained Excel file is self-reported data that a lender cannot verify. KITA solves both problems. The Smart POS and OCR receipt scanner make data capture near-effortless. And the KYC layer and tiered verification system mean the output is trusted data, not just recorded data. That's the gap no spreadsheet can fill.",
+        proof:["OCR auto-extracts receipt data — no manual entry required","KYC verification ties records to a verified identity","Lenders cannot accept unverified Excel as loan proof"]
+      }
+    ]
+  },
+  {
+    cat:"3. Loan readiness report credibility",
+    questions:[
+      {
+        q:"How do you ensure the report is trustworthy?",
+        short:"Trustworthiness comes from three layers: KYC identity verification, tiered data weighting (verified vs. unverified), and our AI scoring engine that flags anomalous patterns. No KYC means maximum score of 35 — automatically ineligible.",
+        long:"We built trust into the architecture from the ground up. First, all users must complete KYC verification — submitting ID, selfie, and business photos — reviewed through our Admin Dashboard. Without KYC, the maximum score is capped at 35, which is ineligible for any RAFI MFI loan product. Second, data is tiered: manual entries are flagged as unverified and weighted lower; OCR-scanned receipts carry a higher verification weight. Third, our AI Insights Engine powered by Groq analyzes transaction patterns over time — if data looks too perfect or anomalous, it raises a flag. Trustworthiness is not assumed — it's enforced by the system logic.",
+        proof:["No KYC = max score 35, ineligible","Tiered data: unverified vs. OCR-verified vs. KYC-linked","Admin Dashboard allows RAFI MFI staff to review applicant KYC"]
+      },
+      {
+        q:"How do you prevent fake sales manipulation?",
+        short:"Our system distinguishes verified from unverified entries. Manual entries carry lower score weight. OCR receipts require a real photo of a real receipt. KYC ties the business to a real person. Inflating fake sales doesn't significantly raise the score without verified proof.",
+        long:"Fraud prevention is built into the scoring logic. Manual sales entries are always marked unverified and contribute less to the final score. To achieve a high score, a user needs actual OCR-verified receipts — which require a real photo of a real transaction document. On top of that, the KYC module requires government ID, selfie, and business photos, reviewed by an admin before unlocking higher score thresholds. Our AI engine also applies pattern detection — if a business suddenly logs unusually high sales with no corresponding expense changes or inventory deductions, the system flags it as a risk anomaly. Gaming KITA is harder than it looks.",
+        proof:["Manual-only entries capped at lower score range","OCR requires actual photo proof of receipts","AI pattern analysis can detect sudden anomalous spikes"]
+      }
+    ]
+  },
+  {
+    cat:"4. GCash / verified sales integration",
+    questions:[
+      {
+        q:"What if businesses don't use GCash or e-wallets?",
+        short:"Our MVP does not require GCash. Users can log cash sales manually or scan paper receipts using our OCR scanner. The system simply tags these as unverified and weights them lower. E-wallet integration is a future upgrade, not a dependency.",
+        long:"This is an intentional design decision. We built KITA to work for businesses at all digital maturity levels. A user who only accepts cash can still use KITA — they record sales manually via the Smart POS or scan their paper receipts with OCR. Those entries are tagged as unverified and contribute less to the loan readiness score. Users who accept GCash or Maya payments can log those separately and they're given higher trust weight. As a future upgrade, we plan to integrate payment verification APIs to auto-import wallet transaction data — but the MVP works without it. We didn't want to exclude users who aren't yet digital.",
+        proof:["MVP supports manual cash sales logging","OCR scanner works on paper receipts — no e-wallet needed","E-wallet integration planned as Phase 2 upgrade"]
+      },
+      {
+        q:"Can't users transfer money to themselves to inflate sales?",
+        short:"Transferring money to yourself on GCash is a transaction — but it won't appear as a verified sale in KITA without a corresponding receipt, inventory deduction, and customer-side reference. Our tiered system and OCR requirement make self-inflation detectable.",
+        long:"This is a sophisticated attack vector we considered during design. A user who transfers money to themselves would need to: first, have that transaction appear in our system as a sale entry; second, match it with an OCR-verified receipt; third, show a corresponding inventory deduction in the Smart POS; and fourth, pass our AI pattern analysis that detects income spikes without matching expense behavior. The system is not foolproof at the MVP stage, but it is significantly more resistant to gaming than any self-reported document. And critically, our Admin Dashboard lets RAFI MFI staff manually review flagged applications before a loan decision is made.",
+        proof:["OCR receipts + inventory deduction required for high-weight entries","AI flags abnormal income spikes without expense changes","Admin review layer before loan decision — human checkpoint maintained"]
+      }
+    ]
+  },
+  {
+    cat:"5. AI & innovation",
+    questions:[
+      {
+        q:"What specifically makes KITA AI-powered?",
+        short:"KITA uses two real AI models from Groq: Llama 3.3 70B for business coaching and insights in Taglish, and Llama 4 Scout for OCR vision extraction from receipt photos. These are live API calls, not formulas — the AI reads context and generates personalized responses.",
+        long:"KITA uses the Groq API with two large language models. Llama 3.3 70B powers our AI Insights Engine — it analyzes the user's sales and expense data, then generates localized Taglish business coaching in three categories: Success, Warning, and Tip. These are not templated messages; they're AI-generated based on the user's actual financial pattern. Llama 4 Scout handles our OCR Receipt Scanner — it processes a photo of a receipt using vision capabilities and extracts line items, prices, and categories automatically. These are genuine AI model calls, not scoring formulas. The AI component is live and functional in our prototype.",
+        proof:["Groq API + Llama 3.3 70B for AI Insights Engine","Llama 4 Scout for OCR vision extraction from photos","Smart caching implemented to manage API costs in MVP"]
+      },
+      {
+        q:"Is it really AI or just a scoring formula?",
+        short:"The scoring engine uses rule-based logic — but the AI Insights and OCR are genuine LLM calls. We're transparent about that. The scoring formula is deterministic; the AI coaching and receipt extraction are not.",
+        long:"We'll be honest: our 0–100 loan readiness score is computed by a deterministic scoring formula mapped to RAFI MFI's criteria — KYC status, profit/loss ratio, data completeness. That's intentional and auditable, which is important for financial credibility. However, the AI layers are genuine: the AI Insights Engine generates non-deterministic, context-sensitive Taglish coaching using Llama 3.3 70B, and the OCR Receipt Scanner uses Llama 4 Scout's vision model to extract unstructured data from photos. The combination of transparent scoring and AI-generated insights is a deliberate design choice — not a workaround.",
+        proof:["Scoring formula is rule-based and explainable — intentionally auditable","AI Insights are live Groq LLM calls, not templates","OCR uses Llama 4 Scout vision model — genuine AI extraction"]
+      },
+      {
+        q:"How do you avoid bias in scoring?",
+        short:"The scoring rubric is based on RAFI MFI's existing eligibility criteria — not our own assumptions. KYC + profitability + data completeness. The criteria are transparent and the same for every user.",
+        long:"Our scoring model is grounded in RAFI MFI's published loan eligibility criteria, not arbitrary assumptions. The factors — KYC completion, net profit/loss, data completeness, and verified vs. unverified data — are applied uniformly regardless of gender, location, or business type. We explicitly excluded demographic factors from the scoring engine. We acknowledge that any AI system can carry bias, and we're committed to maintaining an auditable scoring rubric that RAFI MFI staff can review and adjust. At the MVP stage, the formula is transparent and documented — judges and lenders can see exactly how a score is computed.",
+        proof:["Scoring based on RAFI MFI criteria — not team-created assumptions","No demographic factors in scoring formula","Admin Dashboard gives RAFI MFI full visibility into scoring logic"]
+      }
+    ]
+  },
+  {
+    cat:"6. Feasibility & implementation",
+    questions:[
+      {
+        q:"Can you build this within the timeline?",
+        short:"We already have. The working prototype was submitted before the April 29 deadline. It includes the Smart POS, OCR scanner, AI Insights Engine, KYC module, Loan Readiness Report, and Admin Dashboard — all functional.",
+        long:"Feasibility isn't a future concern — it's a present reality. We submitted a working prototype before the deadline with six functional modules: Smart POS, AI Insights Engine (Groq), KYC Verification Module, Admin Dashboard, OCR Receipt Scanner, and the Loan Readiness Report generator. The tech stack — React Native/Expo for mobile, Firebase for auth and database, Groq API for AI — is proven, well-documented, and free-tier accessible. Every component we used is either open-source or has a free plan suitable for an MVP. We didn't just prototype the concept — we built it.",
+        proof:["Working prototype submitted April 29 with 6 functional modules","React Native + Expo + Firebase — all proven technologies","Groq API has a free tier — no infrastructure cost for MVP"]
+      },
+      {
+        q:"What is your MVP scope?",
+        short:"The MVP includes Smart POS with inventory, OCR receipt scanning, AI Insights in Taglish, KYC verification, Admin Dashboard, and 1-tap PDF Loan Readiness Report mapped to RAFI MFI criteria.",
+        long:"Our MVP is defined and complete. It covers: (1) Smart POS — tap-to-order interface with real-time inventory deduction and automatic change calculation; (2) OCR Receipt Scanner — AI-powered photo extraction of expense data using Llama 4 Scout; (3) AI Insights Engine — Taglish business coaching via Groq Llama 3.3 70B; (4) KYC Verification Module — tiered ID, selfie, and business photo submission with Admin review; (5) Admin Dashboard — scoring, product matching against RAFI criteria, and PDF generation; (6) Loan Readiness Report — 1-tap exportable PDF. Phase 2 would include direct e-wallet integration and RAFI MFI API connectivity.",
+        proof:["6 modules are functional in submitted prototype","Phase 2 roadmap: e-wallet integration + RAFI MFI API","Scoring maps to 4 RAFI products: Mauswagon, Kabuhayan, CBU, SAGIP"]
+      }
+    ]
+  },
+  {
+    cat:"7. Security & data privacy",
+    questions:[
+      {
+        q:"How do you protect sensitive financial data?",
+        short:"We use Firebase Auth for secure authentication, role-based Firestore security rules to restrict data access, and Firebase Storage for encrypted KYC photo storage. Users only see their own data. RAFI MFI admins see only what's needed for review.",
+        long:"Security is layered. Firebase Authentication handles login — no passwords are stored by KITA directly. Firestore security rules enforce role-based access: a business owner can only read and write their own records; admin reviewers can only access the fields needed for KYC review. KYC photos and sensitive documents are stored in Firebase Storage with access rules tied to authenticated user IDs. All data transmission happens over HTTPS. Audit logs are maintained for every KYC review action. We designed the system so that even if someone gained access to the database, they would see structured data tied to user IDs — not plaintext personal information.",
+        proof:["Firebase Auth — no custom password storage","Role-based Firestore security rules","KYC photos in Firebase Storage with user-scoped access rules"]
+      },
+      {
+        q:"Are you compliant with the Data Privacy Act of 2012?",
+        short:"Yes. Users consent to data collection at registration. Data is used only for loan readiness purposes. Users own their data and can request deletion. We do not sell or share data without explicit consent.",
+        long:"Our system is designed with DPA 2012 principles in mind. Before any data is collected, users provide informed consent during onboarding — they know what data is collected, why, and who can see it. Data collected is limited to what's necessary for loan readiness assessment. KYC data is accessible only to verified admin reviewers and is not shared with third parties without explicit user consent. Users retain the right to access and delete their data. We acknowledge that full DPA compliance requires a certified Data Protection Officer and a registered privacy policy for commercial deployment — which we plan to implement in Phase 2 with institutional support.",
+        proof:["Informed consent collected at registration","Data minimization — only loan-relevant data collected","Users can request data access and deletion"]
+      }
+    ]
+  },
+  {
+    cat:"8. Sustainability & business model",
+    questions:[
+      {
+        q:"How will KITA survive long-term?",
+        short:"The long-term model is a B2B SaaS fee charged to microfinance institutions like RAFI MFI for access to pre-screened applicant data. The app remains free for MSMEs — monetization is on the lender side.",
+        long:"We have two potential revenue streams. Primary: a B2B model where RAFI MFI and other microfinance institutions pay a subscription or per-applicant fee to access KITA's pre-screened, KYC-verified applicant data and reports. This aligns with their incentive to reduce loan officer time and fraud risk. Secondary: a freemium model where the POS and basic tracking are free, but report generation and advanced AI coaching require a premium subscription. For the current stage, Firebase's Spark plan and Groq's free tier keep costs near zero — sustainability is a Phase 2 concern once we have institutional adoption.",
+        proof:["B2B model: MFI pays for pre-screened applicant pipeline","MSME app stays free — reduces adoption barrier","Firebase + Groq free tiers keep MVP cost near zero"]
+      },
+      {
+        q:"Who will maintain it after the team graduates?",
+        short:"We're open to handing KITA to RAFI MFI as an institutional tool, or spinning it out with their support. The tech stack is standard and maintainable by any React Native developer. We built with handover in mind.",
+        long:"This is a real concern and we take it seriously. Our answer is threefold. First, the tech stack — React Native, Firebase, Groq API — is standard and widely understood. Any competent developer can take over maintenance without a steep learning curve. Second, we're open to a formal partnership with RAFI MFI where they own the operational deployment and we provide a handover documentation package. Third, if KITA shows traction post-challenge, we're considering registering it as a startup with support from our school's incubation programs. We didn't build KITA just for a grade — we built it because the problem is real.",
+        proof:["Standard tech stack — maintainable by any RN developer","Open to RAFI MFI institutional partnership for deployment","School incubation program available as post-graduation pathway"]
+      }
+    ]
+  },
+  {
+    cat:"9. Stakeholders & adoption",
+    questions:[
+      {
+        q:"How will you convince banks and MFIs to accept KITA's report?",
+        short:"By aligning KITA's scoring criteria directly to RAFI MFI's own published loan products. The report doesn't ask lenders to trust our formula — it maps to criteria they already use. Adoption is a natural extension of their existing process.",
+        long:"We anticipated the trust barrier with lenders and addressed it in the product design. KITA's loan readiness score is mapped directly to RAFI MFI's loan product eligibility criteria — Mauswagon, Kabuhayan, CBU/MyIpon, and SAGIP. The report doesn't introduce new metrics; it structures the same data lenders already want — KYC identity, income consistency, profitability — into a format they can use immediately. Lenders don't need to trust KITA's judgment; they can review the underlying data through the Admin Dashboard. The first step for adoption is a pilot with RAFI MFI — which this challenge is already a pathway toward.",
+        proof:["Scoring maps 1:1 to RAFI MFI's loan products","Admin Dashboard gives lenders full data transparency","This challenge is a direct pathway to RAFI MFI pilot conversation"]
+      }
+    ]
+  },
+  {
+    cat:"10. Limitations, risks & ethics",
+    questions:[
+      {
+        q:"What if the AI score is wrong?",
+        short:"The score is a readiness indicator, not a guarantee. Lenders make the final decision. We provide the data; RAFI MFI retains full approval authority. No loan is approved or denied by KITA alone.",
+        long:"KITA generates a recommendation and a structured report — it does not approve or deny loans. That authority remains entirely with RAFI MFI's loan officers. We are explicit in the report that the score is an AI-assisted readiness assessment based on available data, and that lenders should conduct their own due diligence. If the score is wrong because data is incomplete or anomalous, the Admin Dashboard flags it for human review. We also plan to add a 'data confidence indicator' in Phase 2 — showing lenders how much of the score is based on verified vs. unverified data — so they can calibrate their trust accordingly.",
+        proof:["KITA report is advisory — lenders retain full approval authority","Admin Dashboard provides human review layer","Verified vs. unverified data weighting is visible to reviewers"]
+      },
+      {
+        q:"What is your biggest weakness right now?",
+        short:"Our biggest weakness is adoption friction. Getting MSMEs to consistently log their sales daily is a behavior change. Without consistent data, the score is less meaningful. Our UX simplicity and AI Taglish coaching are our mitigations — but it's a real challenge.",
+        long:"We'll be honest: consistent data input is our biggest challenge. The Loan Readiness Report is only as good as the data behind it. If a user logs sales sporadically, the score won't reflect their true business health. We've reduced friction significantly — OCR auto-capture eliminates manual entry, and the Smart POS is designed for the speed of a sari-sari store transaction. The AI Insights Engine provides coaching that motivates daily use. But changing behavior is hard, and we know that. Our roadmap includes gamification elements — streak rewards, 'loan readiness progress' indicators — to improve retention and consistency.",
+        proof:["OCR and Smart POS reduce data entry friction","AI coaching designed to motivate daily app engagement","Phase 2: gamification and streak rewards for consistent logging"]
+      }
+    ]
+  },
+  {
+    cat:"11. Demo-related questions",
+    questions:[
+      {
+        q:"Is the system already working?",
+        short:"Yes. Our prototype includes all 6 core modules. You can see the Smart POS, OCR scanner, AI Insights, KYC module, Admin Dashboard, and Loan Report PDF generation — all functional — in our demo right now.",
+        long:"Yes, our working prototype was submitted before the deadline. All six core modules are functional: the Smart POS records sales in real-time with inventory deduction; the OCR Receipt Scanner extracts data from receipt photos using Llama 4 Scout; the AI Insights Engine generates Taglish coaching via Groq Llama 3.3 70B; the KYC module processes ID and selfie submission; the Admin Dashboard handles review and scoring; and the Loan Readiness Report generates a downloadable PDF in one tap. What we're demoing today is not a prototype of a concept — it's a working application.",
+        proof:["All 6 modules functional in submitted prototype","Demo uses real Groq API calls — not mocked responses","PDF generation works on-device via expo-print and expo-sharing"]
+      },
+      {
+        q:"What features are NOT yet implemented?",
+        short:"E-wallet API integration (GCash/Maya auto-import) and direct RAFI MFI system integration are Phase 2 features. The current verification is done via OCR and admin review, not live payment API calls.",
+        long:"We're transparent about what's MVP and what's roadmap. Phase 2 features not in the current build include: direct GCash/Maya payment API integration for automatic transaction import; RAFI MFI system API integration for direct report submission; push notification reminders for daily logging; and full gamification layer. The current verification flow uses OCR receipt scanning and KYC admin review — which is functional but does not yet include live payment verification APIs. Everything we demoed today is real and working. What we described as 'future upgrade' is clearly labeled as such.",
+        proof:["MVP clearly scoped: 6 functional modules","Phase 2: e-wallet API, RAFI MFI API, push notifications","OCR + KYC admin review is the verification mechanism in MVP"]
+      }
+    ]
+  },
+  {
+    cat:"12. Closing killer questions",
+    questions:[
+      {
+        q:"If someone copies your idea, what's your defense?",
+        short:"Our moat is the RAFI MFI-specific scoring logic and the institutional relationship this challenge builds. Anyone can build a POS app. Building one that maps directly to RAFI MFI's loan products and has RAFI's trust is a different thing entirely.",
+        long:"Ideas are not moats — execution and relationships are. Our technical differentiation is the scoring engine directly mapped to RAFI MFI's loan criteria and the Taglish AI coaching tuned for Filipino micro-entrepreneurs. But our real moat is the institutional pathway. Winning this challenge — sponsored by RAFI MFI — gives us a direct relationship with the most important lender in our target market. A competitor who copies the idea has to start that relationship from zero. Additionally, our data network effects compound: the more users log data in KITA, the better our AI can learn their financial patterns. First-mover advantage in data matters.",
+        proof:["Scoring engine is RAFI MFI-specific — not generic","RAFI MFI relationship is a relationship moat — hard to replicate","Data network effects favor the first mover in this market"]
+      },
+      {
+        q:"What is your strongest proof this will work?",
+        short:"The strongest proof is that RAFI MFI designed this challenge because they have a real problem we're solving. We didn't invent the need — the sponsor confirmed it. Our working prototype shows it's buildable. Their loan criteria being in our app shows it's aligned.",
+        long:"Three levels of proof. First, demand-side validation: RAFI MFI sponsored this challenge specifically on the theme of AI for financial inclusion, confirming the institutional need is real. Second, technical proof: we have a working prototype with 6 functional modules that we can demo live. Third, alignment proof: our scoring engine is mapped 1:1 to RAFI MFI's actual loan products — Mauswagon, Kabuhayan, CBU, SAGIP — which means we built the right output for the right audience. The gap between 'good idea' and 'viable tool' is usually technical feasibility and product-market fit. We've addressed both.",
+        proof:["RAFI MFI challenge confirms institutional demand","Working prototype — not a Figma mockup","Scoring maps to RAFI MFI's actual loan products"]
+      },
+      {
+        q:"What is your biggest weakness right now?",
+        short:"Consistent data input from users. A score is only reliable if data is logged regularly. We've minimized friction with OCR and Smart POS, but behavior change is the hardest engineering problem — and we know it.",
+        long:"Our biggest technical vulnerability is data quality dependency. The Loan Readiness Report is powerful only when users log consistently over time. An entrepreneur who uses KITA for one week produces an unreliable score. We've addressed friction with OCR auto-capture and a simple Smart POS interface. But we know that long-term retention requires motivation, not just usability. Our Phase 2 roadmap includes gamified progress tracking — showing the user how their score improves as they log more data — which we believe is the key to retention. We won't pretend this is solved. It's our most important open challenge.",
+        proof:["OCR and Smart POS minimize data entry friction","Phase 2: gamified score progress to drive retention","AI coaching (Success/Warning/Tip) motivates daily engagement"]
+      }
+    ]
+  }
+];
+
+function switchTab(tab){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-'+tab).classList.add('active');
+}
+
+function renderSlideNav(){
+  const nav = document.getElementById('slideNav');
+  slides.forEach((s,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'snav-btn'+(i===0?' active':'');
+    btn.textContent = s.num+' · '+s.label;
+    btn.onclick = ()=>showSlide(i);
+    nav.appendChild(btn);
+  });
+}
+
+function showSlide(idx){
+  document.querySelectorAll('.snav-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));
+  const s = slides[idx];
+  let extraHtml = '';
+  if(s.extra==='factors'){
+    extraHtml = `<div class="slide-section"><div class="slide-section-label">AI scoring factors</div><div class="scoring-visual">
+      <div class="score-factor"><div class="sf-icon">📈</div><div class="sf-label">Sales consistency</div></div>
+      <div class="score-factor"><div class="sf-icon">🔁</div><div class="sf-label">Transaction frequency</div></div>
+      <div class="score-factor"><div class="sf-icon">🏪</div><div class="sf-label">Business stability</div></div>
+      <div class="score-factor"><div class="sf-icon">💸</div><div class="sf-label">Expense behavior</div></div>
+      <div class="score-factor"><div class="sf-icon">🚩</div><div class="sf-label">Risk flags</div></div>
+    </div></div>`;
+  } else if(s.extra==='verify'){
+    extraHtml = `<div class="slide-section"><div class="slide-section-label">Verification tiers</div><div class="verify-grid">
+      <div class="verify-card vc-unverified"><div class="vc-label">Manual entry</div><div class="vc-desc">Unverified · lower score weight</div></div>
+      <div class="verify-card vc-verified"><div class="vc-label">OCR receipt + KYC</div><div class="vc-desc">Verified · full score weight</div></div>
+    </div></div>`;
+  } else if(s.extra==='flow'){
+    extraHtml = `<div class="slide-section"><div class="slide-section-label">End-to-end flow</div><div class="flow-row">
+      <div class="flow-box">MSME records sale</div><div class="flow-arrow">→</div>
+      <div class="flow-box">KITA scores & verifies</div><div class="flow-arrow">→</div>
+      <div class="flow-box">Loan report generated</div><div class="flow-arrow">→</div>
+      <div class="flow-box">RAFI MFI reviews & approves</div>
+    </div></div>`;
+  } else if(s.extra==='impact'){
+    extraHtml = `<div class="slide-section"><div class="slide-section-label">Who benefits</div><div class="impact-grid">
+      <div class="impact-card"><div class="ic-title">For MSMEs</div><div class="ic-item">Saves 1–2 hrs daily on ops</div><div class="ic-item">Real-time profit visibility</div><div class="ic-item">Clear path to loan qualification</div></div>
+      <div class="impact-card"><div class="ic-title">For RAFI MFI</div><div class="ic-item">Pre-screened, KYC-verified applicants</div><div class="ic-item">Transaction-based data — not self-reported</div><div class="ic-item">Expanded borrower pool</div></div>
+    </div></div>`;
+  }
+
+  const criteriaHtml = s.criteria.map(c=>`<span class="crit-chip">${c}</span>`).join('');
+  const bulletsHtml = s.bullets.map(b=>`<div class="bullet-row"><div class="bullet-dot"></div><div class="bullet-text">${b}</div></div>`).join('');
+
+  document.getElementById('slideDisplay').innerHTML = `
+    <div class="slide-card">
+      <div class="slide-header">
+        <div class="slide-badge">${s.badge}</div>
+        <div class="slide-title">${s.title}</div>
+        <div class="slide-subtitle">${s.subtitle}</div>
+      </div>
+      <div class="slide-body">
+        <div class="slide-section">
+          <div class="slide-section-label">Key messages</div>
+          ${bulletsHtml}
+        </div>
+        ${extraHtml}
+        <div class="slide-section">
+          <div class="slide-section-label">Recommended visuals</div>
+          <div class="visuals-box"><p>${s.visuals}</p></div>
+        </div>
+        <div class="slide-section">
+          <div class="slide-section-label">Judging criteria addressed</div>
+          <div class="criteria-row">${criteriaHtml}</div>
+        </div>
+        <div class="speaker-note">
+          <div style="font-size:11px;font-weight:500;color:#0d4a3a;margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em">Speaker note</div>
+          <p>${s.note}</p>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderQA(){
+  const container = document.getElementById('qaDisplay');
+  qaData.forEach((cat,ci)=>{
+    const sec = document.createElement('div');
+    sec.className = 'qa-section';
+    const header = document.createElement('div');
+    header.className = 'qa-cat-header';
+    header.innerHTML = `<div class="qa-cat-num">${ci+1}</div><div class="qa-cat-title">${cat.cat.replace(/^\d+\.\s/,'')}</div><div class="qa-cat-toggle" id="toggle-${ci}">▼</div>`;
+    header.onclick = ()=>{
+      const qlist = document.getElementById('qlist-'+ci);
+      const tog = document.getElementById('toggle-'+ci);
+      const isOpen = qlist.classList.contains('open');
+      qlist.classList.toggle('open',!isOpen);
+      tog.classList.toggle('open',!isOpen);
+    };
+    const qlist = document.createElement('div');
+    qlist.className = 'qa-questions';
+    qlist.id = 'qlist-'+ci;
+    cat.questions.forEach((qa,qi)=>{
+      const item = document.createElement('div');
+      item.className = 'qa-q-item';
+      const qhead = document.createElement('div');
+      qhead.className = 'qa-q-header';
+      qhead.innerHTML = `<div class="qa-q-text">"${qa.q}"</div>`;
+      const qbody = document.createElement('div');
+      qbody.className = 'qa-q-body';
+      qbody.id = `qbody-${ci}-${qi}`;
+      const proofItems = (qa.proof||[]).map(p=>`<div class="proof-item">${p}</div>`).join('');
+      qbody.innerHTML = `
+        <div class="answer-block"><span class="answer-label al-short">Short answer (20–30 sec)</span><p class="answer-text">${qa.short}</p></div>
+        <div class="answer-block"><span class="answer-label al-long">Long answer (45–60 sec)</span><p class="answer-text">${qa.long}</p></div>
+        ${qa.proof ? `<div class="answer-block"><span class="answer-label al-proof">Supporting proof points</span><div class="proof-list">${proofItems}</div></div>` : ''}`;
+      qhead.onclick = ()=>{
+        qbody.classList.toggle('open');
+      };
+      item.appendChild(qhead);
+      item.appendChild(qbody);
+      qlist.appendChild(item);
+    });
+    sec.appendChild(header);
+    sec.appendChild(qlist);
+    container.appendChild(sec);
+  });
+}
+
+renderSlideNav();
+showSlide(0);
+renderQA();
+</script>
